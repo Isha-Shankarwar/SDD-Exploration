@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Follow-up Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Relationship Management</p>
+        <h1>Client Follow-up Tracker</h1>
+      </div>
+      <nav class="view-switch" aria-label="Choose view">
+        <button id="rm-view-button" class="view-button active" type="button">My follow-ups</button>
+        <button id="team-view-button" class="view-button" type="button">Team overdue</button>
+      </nav>
+    </header>
+
+    <section id="rm-view" class="view" aria-labelledby="rm-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Current Relationship Manager</p>
+          <h2 id="rm-heading">My follow-ups</h2>
+        </div>
+        <div class="header-actions">
+          <button id="show-form-button" class="primary-button" type="button">Add follow-up</button>
+          <button id="reset-button" class="secondary-button" type="button">Reset sample data</button>
+        </div>
+      </div>
+
+      <div id="form-panel" class="form-panel" hidden>
+        <h3 id="form-title">New follow-up</h3>
+        <form id="follow-up-form" novalidate>
+          <input id="edit-id" type="hidden">
+          <div class="field">
+            <label for="client-name">Client name</label>
+            <input id="client-name" name="clientName" maxlength="100" required>
+            <p id="client-name-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="due-date">Due date</label>
+            <input id="due-date" name="dueDate" type="date" required>
+            <p id="due-date-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="note">Note</label>
+            <textarea id="note" name="note" rows="3" maxlength="500" required></textarea>
+            <p id="note-error" class="field-error"></p>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save follow-up</button>
+            <button id="cancel-form-button" class="secondary-button" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <p id="app-status" class="status" role="status" aria-live="polite"></p>
+
+      <section aria-labelledby="open-heading">
+        <h3 id="open-heading">Open</h3>
+        <div id="open-list" class="follow-up-list"></div>
+      </section>
+
+      <section aria-labelledby="closed-heading">
+        <h3 id="closed-heading">Closed</h3>
+        <div id="closed-list" class="follow-up-list"></div>
+      </section>
+    </section>
+
+    <section id="team-view" class="view" aria-labelledby="team-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Team Lead</p>
+          <h2 id="team-heading">Overdue follow-ups</h2>
+        </div>
+      </div>
+      <div id="team-overdue-list" class="follow-up-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
